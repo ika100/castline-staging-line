@@ -23,6 +23,11 @@ def reverse_words(text: str) -> str:
     return " ".join(reversed(text.split()))
 
 
+def count_vowels(text: str) -> int:
+    """Number of the letters a, e, i, o and u in `text`, upper or lower case."""
+    return sum(1 for char in text.lower() if char in "aeiou")
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:

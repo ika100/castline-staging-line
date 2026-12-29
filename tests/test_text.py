@@ -1,6 +1,13 @@
 import pytest
 
-from sandbox.text import reverse_words, slugify, title_case, truncate, word_count
+from sandbox.text import (
+    count_vowels,
+    reverse_words,
+    slugify,
+    title_case,
+    truncate,
+    word_count,
+)
 
 
 @pytest.mark.parametrize(
@@ -53,3 +60,17 @@ def test_truncate():
 def test_truncate_rejects_negative_limit():
     with pytest.raises(ValueError):
         truncate("x", -1)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("hello world", 3),
+        ("AEIOU aeiou", 10),
+        ("rhythm", 0),
+        ("y and Y", 1),
+        ("", 0),
+    ],
+)
+def test_count_vowels(text, expected):
+    assert count_vowels(text) == expected
