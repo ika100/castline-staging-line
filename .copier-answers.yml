@@ -1,0 +1,10 @@
+# Changes here will be overwritten by Copier; AVOID EDITING MANUALLY
+_src_path: gh:ika100/sdlc-foundry/templates/library-python
+description: A small, real Python project that [Castline](https://ika100.github.io/castline-gitops/)
+    builds changes in during the
+github_org: ika100
+module_name: sandbox
+owner_team: '@ika100'
+platform_marketplace_ref: main
+project_name: castline-staging-line
+python_version: '3.12'

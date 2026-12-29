@@ -1,0 +1,2 @@
+# CI files need the owner's review: a Castline unit can never change them on its own (castline threat model)
+/.github/ @ika100

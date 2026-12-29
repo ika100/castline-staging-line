@@ -1,0 +1,19 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# added by cplat adopt (platform template)
+*.py[cod]
+build/
+dist/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.devbox/
+.DS_Store
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+.claude/settings.local.json
