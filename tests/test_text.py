@@ -1,6 +1,20 @@
 import pytest
 
-from sandbox.text import slugify, truncate, word_count
+from sandbox.text import slugify, title_case, truncate, word_count
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("hello world", "Hello World"),
+        ("hELLO   wORLD\nagain", "Hello World Again"),
+        ("  padded  ", "Padded"),
+        ("", ""),
+        ("   \t\n", ""),
+    ],
+)
+def test_title_case(text, expected):
+    assert title_case(text) == expected
 
 
 @pytest.mark.parametrize(

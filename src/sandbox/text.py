@@ -13,6 +13,11 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def title_case(text: str) -> str:
+    """Each word upper-case first letter, rest lower-case, joined by single spaces."""
+    return " ".join(word[:1].upper() + word[1:].lower() for word in text.split())
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:
