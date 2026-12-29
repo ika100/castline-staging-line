@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**castline-sandbox** — A small, real Python project that [Castline](https://ika100.github.io/castline-gitops/) builds changes in during the
+**castline-staging-line** — A small, real Python project that [Castline](https://ika100.github.io/castline-gitops/) builds changes in during the
 
 Owned by @ika100. Python module: `sandbox`. Released as a wheel and a source archive on the GitHub release of each tag (no Docker image, no deployment).
 
@@ -51,12 +51,12 @@ A feature starts with a spec, not code ([ADR-026](https://github.com/ika100/sdlc
 
 ## Releasing the package
 
-`/component:release` tags `main`'s head `vX.Y.Z`. The tag's CI run checks that main's ci run on that commit passed every gate (`main-ci`), then its `publish` job runs `devbox run publish vX.Y.Z` ([ADR-125](https://github.com/ika100/sdlc-foundry/blob/main/docs/adr/125-library-releases-publish-to-github-on-the-tag.md)): it builds `dist/castline_sandbox-X.Y.Z-py3-none-any.whl` and `dist/castline_sandbox-X.Y.Z.tar.gz`, fails before uploading anything when their version is not the tag's (the version comes from the tag), and attaches both to the GitHub release `vX.Y.Z`, which it creates when missing. A rerun replaces the files. `devbox run publish vX.Y.Z --dry-run` builds and checks locally without touching GitHub.
+`/component:release` tags `main`'s head `vX.Y.Z`. The tag's CI run checks that main's ci run on that commit passed every gate (`main-ci`), then its `publish` job runs `devbox run publish vX.Y.Z` ([ADR-125](https://github.com/ika100/sdlc-foundry/blob/main/docs/adr/125-library-releases-publish-to-github-on-the-tag.md)): it builds `dist/castline_staging_line-X.Y.Z-py3-none-any.whl` and `dist/castline_staging_line-X.Y.Z.tar.gz`, fails before uploading anything when their version is not the tag's (the version comes from the tag), and attaches both to the GitHub release `vX.Y.Z`, which it creates when missing. A rerun replaces the files. `devbox run publish vX.Y.Z --dry-run` builds and checks locally without touching GitHub.
 
 Another repo installs a released version by adding one of these to `dependencies` in its `pyproject.toml` (then its own `devbox run` recipes sync it):
 
-- public repo: `"castline-sandbox @ https://github.com/ika100/castline-sandbox/releases/download/vX.Y.Z/castline_sandbox-X.Y.Z-py3-none-any.whl"`
-- private repo: `"castline-sandbox @ git+https://github.com/ika100/castline-sandbox@vX.Y.Z"`; git needs a token that can read this repo (locally your `gh auth setup-git` credential, in the consumer's CI a secret with Contents read on this repo, set as git credential before the install).
+- public repo: `"castline-staging-line @ https://github.com/ika100/castline-staging-line/releases/download/vX.Y.Z/castline_staging_line-X.Y.Z-py3-none-any.whl"`
+- private repo: `"castline-staging-line @ git+https://github.com/ika100/castline-staging-line@vX.Y.Z"`; git needs a token that can read this repo (locally your `gh auth setup-git` credential, in the consumer's CI a secret with Contents read on this repo, set as git credential before the install).
 
 ## Where your additions go
 

@@ -6,7 +6,7 @@ Accepted on bootstrap.
 
 ## Context
 
-`castline-sandbox` was created from the `library-python` Copier template at `ika100/sdlc-foundry`. This template encodes the library-flavored conventions:
+`castline-staging-line` was created from the `library-python` Copier template at `ika100/sdlc-foundry`. This template encodes the library-flavored conventions:
 
 - Python 3.12 via devbox
 - pytest with ≥80% coverage gate
