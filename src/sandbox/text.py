@@ -28,6 +28,12 @@ def count_vowels(text: str) -> int:
     return sum(1 for char in text.lower() if char in "aeiou")
 
 
+def is_palindrome(text: str) -> bool:
+    """Whether `text` reads the same backwards, ignoring case and non-alphanumerics."""
+    chars = [char for char in text.lower() if char.isalnum()]
+    return chars == chars[::-1]
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:
