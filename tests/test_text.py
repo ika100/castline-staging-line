@@ -2,6 +2,7 @@ import pytest
 
 from sandbox.text import (
     count_vowels,
+    is_palindrome,
     reverse_words,
     slugify,
     title_case,
@@ -74,3 +75,19 @@ def test_truncate_rejects_negative_limit():
 )
 def test_count_vowels(text, expected):
     assert count_vowels(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("racecar", True),
+        ("A man, a plan, a canal: Panama", True),
+        ("12321", True),
+        ("hello", False),
+        ("ab", False),
+        ("", True),
+        ("?! ,", True),
+    ],
+)
+def test_is_palindrome(text, expected):
+    assert is_palindrome(text) is expected
