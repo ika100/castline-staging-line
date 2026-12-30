@@ -34,6 +34,11 @@ def is_palindrome(text: str) -> bool:
     return chars == chars[::-1]
 
 
+def initials(text: str) -> str:
+    """First character of every whitespace-separated word, upper-case, joined."""
+    return "".join(word[0] for word in text.split()).upper()
+
+
 def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
     """Text cut to at most `limit` characters, ending in `ellipsis` when it was cut."""
     if limit < 0:
