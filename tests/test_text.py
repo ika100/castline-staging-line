@@ -2,6 +2,7 @@ import pytest
 
 from sandbox.text import (
     count_vowels,
+    initials,
     is_palindrome,
     reverse_words,
     slugify,
@@ -91,3 +92,18 @@ def test_count_vowels(text, expected):
 )
 def test_is_palindrome(text, expected):
     assert is_palindrome(text) is expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("hello world", "HW"),
+        ("  portable   network graphics ", "PNG"),
+        ("a\tb\nc", "ABC"),
+        ("single", "S"),
+        ("", ""),
+        ("   \t\n", ""),
+    ],
+)
+def test_initials(text, expected):
+    assert initials(text) == expected
