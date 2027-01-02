@@ -1,9 +1,8 @@
 # Dispatcher policy of this line repo, read from main by castline-control's cplat. The dispatcher obeys this file, not
-# the install command: usd_per_day must be the same amount as the server's --daily-budget-usd.
+# the install command, and control hands out nothing while the two disagree.
 slots: 2
 budget:
-  mode: cost
-  usd_per_day: 5
+  mode: plan   # the owner's Claude subscription: stop at 80 % of the 5-hour window, keep the weekly pace
 sources: [issues]
 ready:
   exclude_labels: [blocked]
